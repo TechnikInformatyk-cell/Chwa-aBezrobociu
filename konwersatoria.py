@@ -33,11 +33,20 @@ print("\n--- TWOJA LISTA ZAKUPÓW ---")
 for p in produkty:
     print(p["nazwa"], "-", p["cena"], "zł")
 
+print("\nLiczba produktów:", len(produkty))
 print("Łączny koszt:", round(suma, 2), "zł")
 print("Pozostały budżet:", round(budzet - suma, 2), "zł")
 
+if produkty:
+    najdrozszy = max(produkty, key=lambda p: p["cena"])
+    najtanszy = min(produkty, key=lambda p: p["cena"])
+    print("Najdroższy produkt:", najdrozszy["nazwa"])
+    print("Najtańszy produkt:", najtanszy["nazwa"])
+
 if suma > budzet:
     print("Uwaga! Przekroczono budżet!")
+    if suma - budzet > 20:
+        print("Przekroczenie jest większe niż 20 zł!")
 else:
     print("Świetnie! Mieścisz się w budżecie!")
 
